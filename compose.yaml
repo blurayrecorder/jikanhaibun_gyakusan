@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      # 開発ネットワーク上の別端末からアクセスできるよう、全IPv4アドレスで待ち受ける。
+      - "0.0.0.0:8080:80"

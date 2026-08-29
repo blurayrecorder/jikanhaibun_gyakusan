@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="可処分時間から、優先度に沿った練習メニューを逆算するアプリ。" />
+    <title>時間配分逆算くん｜練習メニュー作成</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="時間配分逆算くん ホーム"><span class="brand-mark" aria-hidden="true">◷</span><span>時間配分逆算くん</span></a>
+      <p>使える時間から、今日の練習を組み立てる。</p>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span></span> RULE-BASED PRACTICE PLANNER</p>
+          <h1 id="page-title">時間から逆算して、<br /><em>今日やることを決めよう。</em></h1>
+          <p class="lead">やること・必要時間・優先度を登録すれば、可処分時間に合わせて無理のない練習メニューを自動で組み立てます。</p>
+        </div>
+        <form id="planner-form" class="plan-card">
+          <label for="minutes">今日の可処分時間</label>
+          <div class="time-input-wrap">
+            <button type="button" class="step-button" data-step="-5" aria-label="5分減らす">−</button>
+            <div class="number-field"><input id="minutes" name="minutes" type="number" min="5" max="480" step="5" value="60" inputmode="numeric" required /><span>分</span></div>
+            <button type="button" class="step-button" data-step="5" aria-label="5分増やす">＋</button>
+          </div>
+          <div class="presets" aria-label="時間の候補"><button type="button" data-minutes="30">30分</button><button type="button" data-minutes="60" class="active">60分</button><button type="button" data-minutes="90">90分</button><button type="button" data-minutes="120">120分</button></div>
+          <div class="break-settings"><span class="setting-label">休憩</span><label>集中 <input id="break-interval" type="number" min="10" max="180" step="5" value="45" inputmode="numeric" /> 分ごと</label><label><input id="break-length" type="number" min="0" max="60" step="5" value="5" inputmode="numeric" /> 分</label></div>
+          <button class="generate-button" type="submit">メニューを組み立てる <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="workspace" aria-label="やることの設定と作成結果">
+        <section class="task-panel" aria-labelledby="task-title">
+          <div class="section-heading"><div><p class="eyebrow"><span></span> YOUR TASKS</p><h2 id="task-title">やることを設定</h2></div><span id="task-count" class="count">0件</span></div>
+          <p class="section-note">優先度が高いものから、まず最小時間を確保し、余った時間を最大時間まで配分します。</p>
+          <form id="task-form" class="task-form">
+            <input id="task-name" aria-label="やること" type="text" maxlength="40" placeholder="例：スケール練習" required />
+            <label>最小<input id="task-min" type="number" min="1" max="480" value="10" inputmode="numeric" required /><small>分</small></label>
+            <label>最大<input id="task-max" type="number" min="1" max="480" value="20" inputmode="numeric" required /><small>分</small></label>
+            <label>優先度<select id="task-priority" aria-label="優先度"><option value="3">高</option><option value="2" selected>中</option><option value="1">低</option></select></label>
+            <button class="add-button" type="submit">追加</button>
+          </form>
+          <div id="task-empty" class="empty-state" hidden>「やること」を追加すると、ここに表示されます。</div><ul id="task-list" class="task-list" aria-live="polite"></ul>
+        </section>
+        <section id="result" class="result" aria-live="polite" aria-labelledby="result-title">
+          <div class="section-heading result-heading"><div><p class="eyebrow"><span></span> TODAY'S PLAN</p><h2 id="result-title">今日の練習メニュー</h2></div><div class="total"><strong id="total-minutes">60</strong><span>min</span></div></div>
+          <div id="result-empty" class="empty-result"><span aria-hidden="true">◷</span><p>可処分時間と「やること」を設定して<br />メニューを組み立てましょう。</p></div>
+          <div id="plan-content" hidden><div id="plan-summary" class="plan-summary"></div><ol id="menu-list" class="menu-list"></ol><p id="plan-note" class="closing-note"></p></div>
+        </section>
+      </section>
+      <section class="data-tools" aria-labelledby="data-title">
+        <div><p class="eyebrow"><span></span> DATA</p><h2 id="data-title">データの保存・移行</h2><p>設定はこのブラウザに自動保存されます。CSVでほかの端末へ移行することもできます。</p></div>
+        <div class="data-actions"><button id="download-csv" class="secondary-button" type="button">CSVをダウンロード</button><label class="secondary-button upload-button">CSVをアップロード<input id="upload-csv" type="file" accept=".csv,text/csv" /></label></div>
+      </section>
+    </main>
+    <footer>時間配分逆算くん · ブラウザ内に保存されます</footer>
+  </body>
+</html>
