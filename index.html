@@ -19,7 +19,7 @@
     <main id="top">
       <section class="intro" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow"><span></span> RULE-BASED PRACTICE PLANNER</p>
+          
           <h1 id="page-title">時間から逆算して、<br /><em>今日やることを決めよう。</em></h1>
           <p class="lead">やること・必要時間・優先度を登録すれば、可処分時間に合わせて無理のない練習メニューを自動で組み立てます。</p>
         </div>
@@ -37,7 +37,7 @@
       </section>
       <section class="workspace" aria-label="やることの設定と作成結果">
         <section class="task-panel" aria-labelledby="task-title">
-          <div class="section-heading"><div><p class="eyebrow"><span></span> YOUR TASKS</p><h2 id="task-title">やることを設定</h2></div><span id="task-count" class="count">0件</span></div>
+          <div class="section-heading"><div><h2 id="task-title">やることを設定</h2></div><span id="task-count" class="count">0件</span></div>
           <p class="section-note">優先度が高いものから、まず最小時間を確保し、余った時間を最大時間まで配分します。</p>
           <form id="task-form" class="task-form">
             <input id="task-name" aria-label="やること" type="text" maxlength="40" placeholder="例：スケール練習" required />
@@ -49,16 +49,18 @@
           <div id="task-empty" class="empty-state" hidden>「やること」を追加すると、ここに表示されます。</div><ul id="task-list" class="task-list" aria-live="polite"></ul>
         </section>
         <section id="result" class="result" aria-live="polite" aria-labelledby="result-title">
-          <div class="section-heading result-heading"><div><p class="eyebrow"><span></span> TODAY'S PLAN</p><h2 id="result-title">今日の練習メニュー</h2></div><div class="total"><strong id="total-minutes">60</strong><span>min</span></div></div>
+          <div class="section-heading result-heading"><div><h2 id="result-title">今日の練習メニュー</h2></div><div class="total"><strong id="total-minutes">60</strong><span>min</span></div></div>
           <div id="result-empty" class="empty-result"><span aria-hidden="true">◷</span><p>可処分時間と「やること」を設定して<br />メニューを組み立てましょう。</p></div>
           <div id="plan-content" hidden><div id="plan-summary" class="plan-summary"></div><ol id="menu-list" class="menu-list"></ol><p id="plan-note" class="closing-note"></p></div>
         </section>
       </section>
       <section class="data-tools" aria-labelledby="data-title">
-        <div><p class="eyebrow"><span></span> DATA</p><h2 id="data-title">データの保存・移行</h2><p>設定はこのブラウザに自動保存されます。CSVでほかの端末へ移行することもできます。</p></div>
+        <div><h2 id="data-title">データの保存・移行</h2><p>練習内容と時間設定は、このブラウザに保存されます。CSVで移行できるのは「やること」の一覧です。</p></div>
         <div class="data-actions"><button id="download-csv" class="secondary-button" type="button">CSVをダウンロード</button><label class="secondary-button upload-button">CSVをアップロード<input id="upload-csv" type="file" accept=".csv,text/csv" /></label></div>
+        <p id="import-status" role="status"></p>
       </section>
     </main>
+    <p id="save-warning" role="status" hidden>このブラウザでは自動保存できません。閉じる前に「やること」をCSVで保存してください。</p>
     <footer>時間配分逆算くん · ブラウザ内に保存されます</footer>
   </body>
 </html>
